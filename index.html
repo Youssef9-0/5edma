@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عداد الغضب - مدارس الأحد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- الهيدر العلوي -->
+  <header class="top-bar">
+    <div class="brand-area">
+      <div class="church-emblem" title="مدارس الأحد">✝️</div>
+      <h1 class="main-title">عداد الغضب</h1>
+    </div>
+
+    <div class="header-actions">
+      <button id="soundToggle" class="icon-btn" title="تشغيل / كتم الصوت">🔊</button>
+    </div>
+  </header>
+
+  <!-- شريط مراحل ارتفاع العداد -->
+  <div id="stageBanner" class="stage-banner stage-0">
+    <span id="stageTitle">الوضع الحالي: هدوء تام (0%)</span>
+    <span id="stageDesc">البداية: الأعصاب هادية والعداد عند الصفر</span>
+  </div>
+
+  <!-- الساحة الرئيسية -->
+  <main class="arena">
+
+    <!-- اللاعب الأول: مارك -->
+    <section class="player-column" id="col-mark">
+      <div class="character-card" id="card-mark">
+        <div class="char-name-pill">مارك</div>
+        <div class="char-portrait">
+          <svg viewBox="0 0 140 140" class="cartoon-svg" id="svg-mark">
+            <defs>
+              <linearGradient id="markBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+              </linearGradient>
+            </defs>
+            <rect width="140" height="140" rx="18" fill="url(#markBg)"/>
+            <circle class="anger-aura" cx="70" cy="75" r="55" fill="#ef4444" opacity="0"/>
+            <path d="M32 140 C32 110, 108 110, 108 140 Z" fill="#0ea5e9"/>
+            <path d="M56 112 L70 126 L84 112 Z" fill="#e0f2fe"/>
+            <rect x="61" y="96" width="18" height="20" rx="6" fill="#fed7aa"/>
+            <circle cx="38" cy="72" r="8" fill="#fdba74"/>
+            <circle cx="102" cy="72" r="8" fill="#fdba74"/>
+            <rect x="40" y="36" width="60" height="66" rx="28" fill="#fed7aa"/>
+            <rect class="face-flush" x="40" y="36" width="60" height="66" rx="28" fill="#ef4444" opacity="0"/>
+            <path d="M36 56 C34 24, 106 24, 104 56 C98 42, 84 44, 72 38 C58 45, 44 42, 36 56 Z" fill="#5c2d16"/>
+            <path d="M52 28 Q70 16 86 28 Q72 26 52 28 Z" fill="#5c2d16"/>
+            <g class="eyes-group">
+              <ellipse cx="56" cy="68" rx="6" ry="7" fill="#ffffff"/>
+              <circle cx="57" cy="68" r="3.5" fill="#1e293b"/>
+              <circle cx="58" cy="67" r="1.2" fill="#ffffff"/>
+              <ellipse cx="84" cy="68" rx="6" ry="7" fill="#ffffff"/>
+              <circle cx="83" cy="68" r="3.5" fill="#1e293b"/>
+              <circle cx="84" cy="67" r="1.2" fill="#ffffff"/>
+            </g>
+            <path class="brow-l" d="M47 58 Q56 55 64 59" stroke="#451a03" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path class="brow-r" d="M93 58 Q84 55 76 59" stroke="#451a03" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M70 72 L67 80 L72 81" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path class="char-mouth" d="M58 88 Q70 96 82 88" stroke="#7f1d1d" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- العداد الدائري التفاعلي -->
+      <div class="gauge-stage">
+        <div class="gauge-scaler" id="scaler-mark" style="transform: scale(0.88);" title="اسحب بالماوس لتغيير النسبة">
+          <div class="fire-ring" id="fire-mark"></div>
+          <svg viewBox="0 0 200 200" class="gauge-svg">
+            <circle cx="100" cy="100" r="88" fill="#090e1a" stroke="#334155" stroke-width="4"/>
+            <circle cx="100" cy="100" r="74" fill="none" stroke="#1e293b" stroke-width="18"/>
+            <circle
+              id="arc-mark"
+              class="gauge-arc"
+              cx="100"
+              cy="100"
+              r="74"
+              fill="none"
+              stroke="#22c55e"
+              stroke-width="18"
+              stroke-linecap="round"
+              stroke-dasharray="464.96"
+              stroke-dashoffset="464.96"
+              transform="rotate(-90 100 100)"
+            />
+          </svg>
+          <div class="gauge-center-text">
+            <span class="gauge-number" id="percent-mark">0%</span>
+            <span class="gauge-sub" id="status-mark">هادئ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- شريط السحب بالماوس لمارك -->
+      <div class="slider-control gm-panel">
+        <input type="range" id="slider-mark" class="anger-slider" min="0" max="99" value="0" aria-label="شريط غضب مارك" />
+        <div class="slider-hints">
+          <span>هدوء ❄️</span>
+          <span>اسحب الشريط</span>
+          <span>غضب 🔥</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- المنتصف: شخصية التاسوني التفاعلية + الفريز -->
+    <section class="center-column">
+      <div class="tasoni-bubble" id="tasoniSpeech">
+        أهلاً يا أبطال! يلا نشوف مارك وكيرو هيتصرفوا إزاي 👀
+      </div>
+
+      <div class="tasoni-wrapper state-neutral" id="tasoniCharacter">
+        <div class="tasoni-fx" id="tasoniFx"></div>
+
+        <div class="tasoni-avatar-box">
+          <img src="tasoni.png" alt="التاسوني" class="tasoni-photo photo-neutral" />
+          <img src="tasoni-surprised.png" alt="التاسوني منبهرة" class="tasoni-photo photo-surprised" />
+          <img src="tasoni-scared.png" alt="التاسوني خائفة" class="tasoni-photo photo-scared" />
+          <img src="tasoni-angry.png" alt="التاسوني غاضبة" class="tasoni-photo photo-angry" />
+          <img src="tasoni-happy.png" alt="التاسوني فرحانة" class="tasoni-photo photo-happy" />
+        </div>
+
+        <div class="tasoni-badge">التاسوني</div>
+      </div>
+
+      <!-- بانر التوقف FREEZE -->
+      <div id="freezeBadge" class="freeze-banner hidden">
+        <span class="warn-tri">⚠️</span>
+        <div>
+          <div class="freeze-ar">توقف!</div>
+          <div class="freeze-en">FREEZE</div>
+        </div>
+        <span class="warn-tri">⚠️</span>
+      </div>
+
+      <!-- بانر النتيجة النهائية -->
+      <div id="resultBanner" class="result-banner hidden">
+        <div id="resultTitle">GAME OVER</div>
+        <div id="resultSubtitle">النتيجة</div>
+      </div>
+    </section>
+
+    <!-- اللاعب الثاني: كيرو -->
+    <section class="player-column" id="col-kiro">
+      <div class="character-card" id="card-kiro">
+        <div class="char-name-pill">كيرو</div>
+        <div class="char-portrait">
+          <svg viewBox="0 0 140 140" class="cartoon-svg" id="svg-kiro">
+            <defs>
+              <linearGradient id="kiroBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#b91c1c"/>
+              </linearGradient>
+            </defs>
+            <rect width="140" height="140" rx="18" fill="url(#kiroBg)"/>
+            <circle class="anger-aura" cx="70" cy="75" r="55" fill="#fef08a" opacity="0"/>
+            <path d="M32 140 C32 110, 108 110, 108 140 Z" fill="#f59e0b"/>
+            <path d="M56 112 L70 126 L84 112 Z" fill="#fef3c7"/>
+            <rect x="61" y="96" width="18" height="20" rx="6" fill="#e0a984"/>
+            <circle cx="38" cy="72" r="8" fill="#d49872"/>
+            <circle cx="102" cy="72" r="8" fill="#d49872"/>
+            <rect x="40" y="36" width="60" height="66" rx="28" fill="#e0a984"/>
+            <rect class="face-flush" x="40" y="36" width="60" height="66" rx="28" fill="#ef4444" opacity="0"/>
+            <g fill="#1e293b">
+              <circle cx="44" cy="40" r="11"/>
+              <circle cx="58" cy="32" r="12"/>
+              <circle cx="74" cy="30" r="13"/>
+              <circle cx="90" cy="34" r="12"/>
+              <circle cx="98" cy="44" r="10"/>
+            </g>
+            <g class="eyes-group">
+              <ellipse cx="56" cy="68" rx="6" ry="7" fill="#ffffff"/>
+              <circle cx="57" cy="68" r="3.5" fill="#0f172a"/>
+              <circle cx="58" cy="67" r="1.2" fill="#ffffff"/>
+              <ellipse cx="84" cy="68" rx="6" ry="7" fill="#ffffff"/>
+              <circle cx="83" cy="68" r="3.5" fill="#0f172a"/>
+              <circle cx="84" cy="67" r="1.2" fill="#ffffff"/>
+            </g>
+            <path class="brow-l" d="M47 58 Q56 55 64 59" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path class="brow-r" d="M93 58 Q84 55 76 59" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M70 72 L67 80 L72 81" stroke="#b47854" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path class="char-mouth" d="M58 88 Q70 96 82 88" stroke="#7f1d1d" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- العداد الدائري التفاعلي -->
+      <div class="gauge-stage">
+        <div class="gauge-scaler" id="scaler-kiro" style="transform: scale(0.88);" title="اسحب بالماوس لتغيير النسبة">
+          <div class="fire-ring" id="fire-kiro"></div>
+          <svg viewBox="0 0 200 200" class="gauge-svg">
+            <circle cx="100" cy="100" r="88" fill="#090e1a" stroke="#334155" stroke-width="4"/>
+            <circle cx="100" cy="100" r="74" fill="none" stroke="#1e293b" stroke-width="18"/>
+            <circle
+              id="arc-kiro"
+              class="gauge-arc"
+              cx="100"
+              cy="100"
+              r="74"
+              fill="none"
+              stroke="#22c55e"
+              stroke-width="18"
+              stroke-linecap="round"
+              stroke-dasharray="464.96"
+              stroke-dashoffset="464.96"
+              transform="rotate(-90 100 100)"
+            />
+          </svg>
+          <div class="gauge-center-text">
+            <span class="gauge-number" id="percent-kiro">0%</span>
+            <span class="gauge-sub" id="status-kiro">هادئ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- شريط السحب بالماوس لكيرو -->
+      <div class="slider-control gm-panel">
+        <input type="range" id="slider-kiro" class="anger-slider" min="0" max="99" value="0" aria-label="شريط غضب كيرو" />
+        <div class="slider-hints">
+          <span>هدوء ❄️</span>
+          <span>اسحب الشريط</span>
+          <span>غضب 🔥</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- الكروت الثلاثة -->
+  <section id="cardsDock" class="cards-dock hidden">
+    <h2 class="cards-prompt">اختاروا كارت واحد ينفذه مارك وكيرو:</h2>
+    <div class="cards-grid">
+
+      <button class="choice-card card-red" onclick="selectCard('violence')">
+        <div class="card-icon">👊</div>
+        <h3>الرد بالعنف</h3>
+        <span class="card-num">كارت ١</span>
+      </button>
+
+      <button class="choice-card card-yellow" onclick="selectCard('bullying')">
+        <div class="card-icon">🗣️</div>
+        <h3>التنمر والشتيمة</h3>
+        <span class="card-num">كارت ٢</span>
+      </button>
+
+      <button class="choice-card card-green" onclick="selectCard('selfcontrol')">
+        <div class="card-icon">🛡️</div>
+        <h3>ضبط النفس</h3>
+        <span class="card-num">كارت ٣</span>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- شريط تحكم الخادم السريع -->
+  <footer class="gm-footer gm-panel">
+    <span class="gm-label">تحكم الخادم:</span>
+    <button class="preset-btn" onclick="setStagePreset(1)">١. بداية المشكلة (35%)</button>
+    <button class="preset-btn" onclick="setStagePreset(2)">٢. ذروة المشكلة (75%)</button>
+    <button class="preset-btn danger" onclick="setStagePreset(3)">٣. الفريز (99%)</button>
+    <button class="preset-btn reset" onclick="resetGame()">🔄 إعادة (0%)</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
