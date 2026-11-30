@@ -650,3 +650,120 @@ body.lose-yellow-mode {
   .arena { grid-template-columns: 1fr; }
   .cards-grid { grid-template-columns: 1fr; }
 }
+/* خلفية احتفالية رأس السنة */
+.top-bar, .stage-banner, .arena, .cards-dock, .gm-footer {
+  position: relative;
+  z-index: 2;
+}
+
+.newyear-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* حبل الأنوار العلوي */
+.festive-garland {
+  position: absolute;
+  top: 52px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 20px;
+  border-top: 2px solid rgba(148, 163, 184, 0.35);
+}
+
+.bulb {
+  width: 11px;
+  height: 16px;
+  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+  margin-top: -1px;
+  position: relative;
+}
+
+.bulb::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 3px;
+  width: 5px;
+  height: 4px;
+  background: #475569;
+  border-radius: 1px;
+}
+
+.bulb.red  { background: #ef4444; box-shadow: 0 0 12px #ef4444; animation: bulbGlow 1.2s infinite alternate; }
+.bulb.gold { background: #facc15; box-shadow: 0 0 12px #facc15; animation: bulbGlow 1.2s 0.3s infinite alternate; }
+.bulb.blue { background: #38bdf8; box-shadow: 0 0 12px #38bdf8; animation: bulbGlow 1.2s 0.6s infinite alternate; }
+.bulb.green{ background: #4ade80; box-shadow: 0 0 12px #4ade80; animation: bulbGlow 1.2s 0.9s infinite alternate; }
+
+@keyframes bulbGlow {
+  from { opacity: 0.35; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1.08); }
+}
+
+/* تساقط الثلج الخفيف */
+.snow-layer span {
+  position: absolute;
+  top: -25px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 1.1rem;
+  animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+  15%  { opacity: 0.75; }
+  85%  { opacity: 0.65; }
+  100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+}
+
+/* الشجرتين والهدايا ورجل الثلج في الفراغ يمين وشمال */
+.xmas-scene {
+  position: absolute;
+  bottom: 46px;
+  opacity: 0.9;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
+}
+
+.scene-right {
+  right: 12px;
+  width: 245px;
+}
+
+.scene-left {
+  left: 12px;
+  width: 265px;
+}
+
+.tree-star {
+  animation: starPulse 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes starPulse {
+  from { opacity: 0.75; filter: drop-shadow(0 0 5px #fde047); }
+  to   { opacity: 1; filter: drop-shadow(0 0 16px #facc15); }
+}
+
+.ornament.b1 { animation: blinkLight 1s infinite alternate; }
+.ornament.b2 { animation: blinkLight 1s 0.35s infinite alternate; }
+.ornament.b3 { animation: blinkLight 1s 0.7s infinite alternate; }
+
+@keyframes blinkLight {
+  from { opacity: 0.4; }
+  to   { opacity: 1; filter: drop-shadow(0 0 7px #ffffff); }
+}
+
+@media (max-width: 1150px) {
+  .scene-right { right: -10px; width: 175px; opacity: 0.55; }
+  .scene-left  { left: -10px; width: 190px; opacity: 0.55; }
+}
+
+@media (max-width: 900px) {
+  .festive-garland { top: 48px; }
+  .scene-right { right: -20px; width: 130px; opacity: 0.32; }
+  .scene-left  { left: -20px; width: 140px; opacity: 0.32; }
+}
